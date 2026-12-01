@@ -106,11 +106,6 @@ into a ready-to-integrate Android APK, cutting overall development time by more 
 Compared brokerage Open APIs to select the data source, then designed the Python/FastAPI order-execution server
 covering the workflow from market-data collection through order execution.
 
-### Currently
-
-- Focused on applying generative AI and agent systems to real business problems
-- Sitting for CFA Level I in May 2027
-
 ### Contact
 
 [![Email](https://img.shields.io/badge/Email-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:lsk99013@gmail.com)
