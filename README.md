@@ -5,11 +5,8 @@
 **Technical Product Manager · AI/AX Engineering**
 
 <p align="center">
-  <img src="assets/headhunterai-hero.png" width="100%" alt="headhunterAI — A new standard for discovering talent">
-</p>
-
-<p align="center">
-  <img src="assets/headhunterai-mercari-showcase.png" width="46%" alt="headhunterAI private AI interview, and Mercari ML price prediction">
+  <img src="assets/headhunterai-hero.png" width="54%" alt="headhunterAI — A new standard for discovering talent">
+  <img src="assets/headhunterai-mercari-showcase.png" width="28%" alt="headhunterAI private AI interview, and Mercari ML price prediction">
 </p>
 
 ---
