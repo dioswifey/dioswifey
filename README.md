@@ -44,6 +44,10 @@ Generates interview questions **grounded in the company's own internal documents
 The hard part was using those documents as evidence without leaking anything confidential. I solved it with **two layers of defense**:
 18 masking rules at the data layer, and a validation gate on every generated question at the output layer.
 
+사내문서를 근거로 면접 질문을 생성하고, 음성 면접을 진행해 평가 리포트까지 만듭니다.
+핵심 난점이었던 "근거로는 쓰되 기밀은 새지 않아야 한다"는 마스킹 18규칙(데이터 층)과 생성 질문 검사 관문(출력 층)의 **2층 방어**로 풀었습니다.
+지원자 데이터는 외부 API로 나가지 않고, Ollama 자체 호스팅이 기본 경로입니다.
+
 - **Three compiled graphs** — question generation / interview loop (checkpointer) / evaluation. 29 agent modules, roughly 10k lines of Python
 - **The LLM never decides scores or pass/fail** — the graph state has no score field at all, so the boundary is enforced by structure
 - **Quality is managed by the numbers** — metrics M-31 through M-44 defined; zero hard-constraint violations (confidential leaks); mean ≥ 4.0 **and**
@@ -51,15 +55,17 @@ The hard part was using those documents as evidence without leaking anything con
 - **No candidate data goes to an external API** — self-hosted Ollama is the default path
 - 9 tests plus 14 quality-measurement scripts
 
-> 사내문서를 근거로 면접 질문을 생성하고, 음성 면접을 진행해 평가 리포트까지 만듭니다. "근거로는 쓰되 기밀은 새지 않아야 한다"를
-> 마스킹 18규칙(데이터 층)과 생성 질문 검사 관문(출력 층)의 2층 방어로 풀었습니다. 지원자 데이터는 외부 API로 나가지 않습니다.
-
 #### 📊 [Mercari-priceprediction](https://github.com/dioswifey/Mercari-priceprediction) — Price prediction for a resale marketplace
 
 `scikit-learn` `LightGBM` `SciPy` `pandas`
 
 Predicted sale prices from item name, description, category, and brand across 1.48M listings.
+Studied the most-upvoted Kaggle solutions and the papers behind them, then adopted the approach that fit this problem.
 **RMSLE 0.49220 to 0.41778 (15.1% improvement).**
+
+Kaggle에서 가장 많이 추천받은 솔루션들과 그 근거 논문을 분석한 뒤, 이 문제에 가장 알맞은 접근을 골라 도입했습니다.
+`wordbatch`를 쓸 수 없는 환경이라 FM-FTRL을 NumPy/SciPy로 직접 구현했고, 개선의 원천은 ablation으로 분리해 실측했습니다.
+실패한 전략과 leakage 측정 결과도 숨기지 않고 남겨 뒀습니다.
 
 - **Isolated where the gain came from** — an ablation split an improvement that had bundled an encoding swap with n-gram expansion,
   and showed the real contribution came from the encoding
@@ -68,9 +74,6 @@ Predicted sale prices from item name, description, category, and brand across 1.
 - **Measured leakage instead of hiding it** — confirmed the impact was negligible and documented the evidence
 - The strategy that failed (staged residual LGBM) is left in as a failure
 - Notebook outputs are saved, so **you can read the results on GitHub without running anything**
-
-> 148만 건의 상품 데이터에서 판매가를 예측했습니다. 개선의 원천을 ablation으로 분리하고, `wordbatch`를 쓸 수 없는 환경에서
-> FM-FTRL을 NumPy/SciPy로 직접 구현했습니다. 실패한 전략과 leakage 측정 결과도 숨기지 않고 남겨 뒀습니다.
 
 ### AI & Automation
 Designing and building AI applications and agents
